@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b43">
+  <meta name="description" content="История Никиты и сбор средств на продолжение реабилитации после тяжёлой травмы шейного отдела позвоночника.">
+  <title>Помочь Никите — сбор на реабилитацию</title>
+  <style>
+    :root {
+      --green: #245844;
+      --green-dark: #183f31;
+      --sage: #e9eee8;
+      --cream: #f7f6f2;
+      --ink: #202923;
+      --muted: #68746c;
+      --line: #e1e6df;
+      --white: #fff;
+      --shadow: 0 18px 48px rgba(27, 54, 39, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(rgba(247,246,242,.78), rgba(247,246,242,.86)),
+                  url("assets/nature-background.jpg") center / cover no-repeat;
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(247,246,242,.95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--green-dark); font-weight:800; letter-spacing:-.03em; }
+    .brand-mark {
+      width:39px; height:39px; display:grid; place-items:center;
+      border-radius:12px; background:var(--green); color:#fff; font-size:20px;
+    }
+    .nav-links { display:flex; align-items:center; gap:8px; }
+    .nav-links a {
+      text-decoration:none; padding:11px 16px; border-radius:9px;
+      color:#46564c; font-weight:700; transition:.2s;
+    }
+    .nav-links a:hover { background:var(--sage); color:var(--green-dark); }
+    .nav-links .help-link { background:var(--green); color:#fff; }
+    .nav-links .help-link:hover { background:var(--green-dark); }
+    .hero { padding:72px 0 64px; }
+    .hero-grid { display:grid; grid-template-columns:1fr .9fr; align-items:center; gap:58px; }
+    .eyebrow {
+      color:var(--green); font-size:.76rem; font-weight:850;
+      text-transform:uppercase; letter-spacing:.15em;
+    }
+    h1 {
+      margin:15px 0 20px; max-width:650px;
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(2.65rem, 5vw, 4.5rem);
+      line-height:1.05; letter-spacing:-.045em; font-weight:600;
+    }
+    .lead { max-width:560px; color:#59665e; font-size:1.1rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height:52px; padding:0 21px; border-radius:9px;
+      text-decoration:none; font-weight:750; transition:.2s;
+    }
+    .btn-primary { color:#fff; background:var(--green); }
+    .btn-primary:hover { background:var(--green-dark); transform:translateY(-1px); }
+    .btn-secondary { background:#fff; border:1px solid var(--line); color:var(--green-dark); }
+    .hero-photo { position:relative; padding:0 0 16px 16px; }
+    .hero-photo::before {
+      content:""; position:absolute; z-index:0; inset:16px 0 0 0;
+      border:1px solid #b9c9bc; border-radius:19px;
+    }
+    .hero-photo img {
+      position:relative; z-index:1; display:block; width:100%;
+      max-height:650px; object-fit:cover; object-position:center 35%;
+      border-radius:17px; box-shadow:var(--shadow);
+    }
+    section { padding:66px 0; }
+    #injury { background:#eef1eb; }
+    .section-head { max-width:700px; margin-bottom:30px; }
+    h2 {
+      margin:10px 0 12px; font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(2.1rem, 3.6vw, 3.1rem);
+      line-height:1.12; letter-spacing:-.035em; font-weight:600;
+    }
+    .section-head p { color:var(--muted); margin:0; }
+    .story-card, .payment-card, .document-card {
+      background:var(--white); border:1px solid var(--line);
+      border-radius:18px; box-shadow:var(--shadow);
+    }
+    .story-card { padding:clamp(24px, 4vw, 42px); }
+    .story-card p { margin:0 0 17px; color:#435249; font-size:1.04rem; }
+    .story-card p:last-child { margin-bottom:0; }
+    .story-card strong { color:var(--green-dark); }
+    .document-card { margin-top:24px; padding:22px; }
+    .document-card h3 { margin:0 0 14px; font-size:1.05rem; }
+    .document-card img {
+      display:block; width:100%; max-height:760px; object-fit:contain;
+      object-position:top; border-radius:11px; background:#f4f4f1;
+    }
+    .privacy-note { margin:12px 0 0; color:var(--muted); font-size:.85rem; }
+    #help { background:var(--cream); }
+    .payments { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; }
+    .payment-card { padding:25px; }
+    .bank-top { display:flex; align-items:center; gap:12px; margin-bottom:17px; }
+    .bank-logo {
+      width:58px; height:52px; flex:0 0 58px; display:flex;
+      align-items:center; justify-content:center; overflow:hidden;
+      border-radius:10px; background:#fff; border:1px solid var(--line);
+      padding:5px;
+    }
+    .bank-logo img {
+      display:block; max-width:100%; max-height:100%;
+      width:auto; height:auto; object-fit:contain;
+    }
+    .bank-top h3 { margin:0; font-size:1.12rem; }
+    .bank-top small { color:var(--muted); display:block; }
+    .transfer-highlight {
+      margin: 8px 0 15px; padding: 11px 13px;
+      border-radius: 9px; background: #edf3ed; color: var(--green-dark);
+      font-size: .9rem; font-weight: 650;
+    }
+    .detail-label { color:var(--muted); font-size:.82rem; margin:13px 0 4px; }
+    .detail { font-size:clamp(.96rem, 1.7vw, 1.12rem); font-weight:750; overflow-wrap:anywhere; letter-spacing:.01em; }
+    .copy {
+      margin-top:16px; border:0; border-radius:9px; padding:11px 15px;
+      background:var(--sage); color:var(--green-dark); font:inherit;
+      font-size:.9rem; font-weight:750; cursor:pointer;
+    }
+    .copy:hover { background:#dce7dc; }
+    .transfer-note {
+      margin-top:18px; padding:18px 20px; border-left:3px solid var(--green);
+      border-radius:4px 12px 12px 4px; background:#edf1eb;
+      color:#506258; font-size:.93rem;
+    }
+    footer { padding:30px 0 42px; color:var(--muted); font-size:.9rem; }
+    .footer-line {
+      border-top:1px solid var(--line); padding-top:22px;
+      display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    }
+    @media (max-width:760px) {
+      .wrap { width:min(100% - 28px, 600px); }
+      .nav { min-height:66px; gap:10px; }
+      .brand { font-size:.92rem; }
+      .brand-mark { width:34px; height:34px; }
+      .nav-links { gap:3px; }
+      .nav-links a { padding:9px 10px; font-size:.82rem; }
+      .hero { padding:42px 0 34px; }
+      .hero-grid { grid-template-columns:1fr; gap:30px; }
+      .hero-photo { order:-1; }
+      .hero-photo img { max-height:520px; object-position:center 28%; }
+      section { padding:48px 0; }
+      .payments { grid-template-columns:1fr; }
+    }
+    @media (max-width:420px) {
+      .nav { align-items:flex-start; padding:12px 0; }
+      .brand { gap:7px; }
+      .brand span:last-child { max-width:105px; line-height:1.15; }
+      .nav-links { flex-direction:column; align-items:stretch; }
+      .nav-links a { text-align:center; padding:6px 9px; font-size:.76rem; }
+      h1 { font-size:2.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="brand-mark">♥</span><span>Помочь Никите</span></div>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#injury">О травме</a>
+        <a class="help-link" href="#help">Реквизиты для помощи</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">История восстановления</div>
+          <h1>Помогите продолжить путь к восстановлению</h1>
+          <p class="lead">17 апреля 2022 года моя жизнь изменилась после тяжёлой травмы шейного отдела позвоночника. Сейчас я продолжаю реабилитацию, и любая поддержка помогает двигаться дальше.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#help">Реквизиты для помощи</a>
+            <a class="btn btn-secondary" href="#injury">Моя история</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/nikita-photo.jpg" alt="Никита во время реабилитации в медицинском учреждении">
+        </div>
+      </div>
+    </section>
+
+    <section id="injury">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Моя история</div>
+          <h2>О травме и восстановлении</h2>
+          <p>Как всё произошло и почему реабилитация остаётся важной частью моей жизни.</p>
+        </div>
+        <article class="story-card">
+          <p><strong>17.04.2022.</strong> Я со своим другом катался на велосипеде. Из-за своей невнимательности, съезжая с горки, перелетел через руль и упал на спину. Сразу же попытался подняться, но тело меня не слушалось, и было тяжело дышать — я даже не мог говорить. Хорошо, что друг быстро среагировал и вызвал скорую помощь. После этого меня забрали в больницу и провели операцию.</p>
+          <p>В итоге я получил травму шейного позвонка. Когда очнулся, хотел пошевелить руками, но они меня не слушались. Также я не мог разговаривать, так как был на вентиляции лёгких.</p>
+          <p>Мне поставили диагноз: <strong>оскольчатый перелом C3 позвонка со стенозом позвоночного канала, ушибом и сдавлением спинного мозга.</strong></p>
+          <p>Спустя полгода по больницам я приехал домой. Через некоторое время поехал на реабилитацию в Аксаковщину. Но с моим диагнозом восстановление — это очень долгий путь. Я не опускаю руки и иду вперёд.</p>
+        </article>
+        <div class="document-card">
+          <h3>Выписка из медицинской карты</h3>
+          <img src="assets/medical-extract-redacted.jpg" alt="Фрагмент медицинской выписки с клиническим диагнозом">
+          <p class="privacy-note">Личные данные на документе скрыты для защиты конфиденциальности.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="help">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Поддержать</div>
+          <h2>Как можно помочь</h2>
+          <p>Выберите удобный способ перевода. Спасибо за любую помощь и участие.</p>
+        </div>
+        <div class="payments">
+          <article class="payment-card">
+            <div class="bank-top"><div class="bank-logo"><img src="assets/belarusbank-logo.jpg" alt="Логотип Беларусбанка"></div><div><h3>Беларусбанк</h3><small>Основной счёт для помощи из Беларуси и России</small></div></div>
+            <div class="transfer-highlight">Переводы на эту карту можно отправлять из Беларуси и России.</div>
+            <div class="detail-label">Номер карты для перевода</div>
+            <div class="detail">9112 3801 7482 6646</div>
+            <div class="detail-label">Срок действия</div>
+            <div class="detail">11/30</div>
+            <div class="detail-label">Карта оформлена на маму Анжелу Никифорову</div>
+            <button class="copy" data-copy="9112 3801 7482 6646">Скопировать номер карты</button>
+          </article>
+
+          <article class="payment-card">
+            <div class="bank-top"><div class="bank-logo"><img src="assets/mts-logo.webp" alt="Логотип МТС"></div><div><h3>МТС</h3><small>Быстрая помощь</small></div></div>
+            <div class="detail-label">Номер телефона</div>
+            <div class="detail">+375 (33) 350-93-93</div>
+            <button class="copy" data-copy="+375 (33) 350-93-93">Скопировать номер</button>
+          </article>
+
+          <article class="payment-card">
+            <div class="bank-top"><div class="bank-logo"><img src="assets/belarusbank-logo.jpg" alt="Логотип Беларусбанка"></div><div><h3>Беларусбанк</h3><small>Банковский счёт</small></div></div>
+            <div class="detail-label">Номер счёта</div>
+            <div class="detail">BY08 AKBB 3134 0000 0390 4007 0000</div>
+            <button class="copy" data-copy="BY08 AKBB 3134 0000 0390 4007 0000">Скопировать счёт</button>
+          </article>
+
+          <article class="payment-card">
+            <div class="bank-top"><div class="bank-logo"><img src="assets/belagroprombank-logo.png" alt="Логотип Белагропромбанка"></div><div><h3>Белагропромбанк</h3><small>Благотворительный счёт</small></div></div>
+            <div class="detail-label">Номер договора благотворительного счёта</div>
+            <div class="detail">3452165</div>
+            <div class="detail-label">Номер счёта</div>
+            <div class="detail">BY56 BAPB 3134 1005 4001 8000 0000</div>
+            <button class="copy" data-copy="BY56 BAPB 3134 1005 4001 8000 0000">Скопировать счёт</button>
+          </article>
+
+        </div>
+        <div class="transfer-note">Спасибо, что помогаете мне продолжать реабилитацию.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-line">
+      <span>Спасибо за вашу помощь и поддержку ♥</span>
+      <span>Сайт о пути к восстановлению</span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+          const old = button.textContent;
+          button.textContent = "Скопировано ✓";
+          setTimeout(() => button.textContent = old, 1600);
+        } catch {
+          window.prompt("Скопируйте реквизиты:", value);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
